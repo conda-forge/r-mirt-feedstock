@@ -1,4 +1,4 @@
-{% set version = "1.47" %}
+{% set version = "1.49" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
@@ -9,7 +9,7 @@ source:
   url:
     - {{ cran_mirror }}/src/contrib/mirt_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/mirt/mirt_{{ version }}.tar.gz
-  sha256: f92727cdc00af8f0bf9d530480f80a88696682008ac36ff22829edf9d452472a
+  sha256: 1687d7b4fb5d239f6ebe126dcefb460766c10d212808ebd8b281798c25d6e78e
 
 build:
   number: 0
@@ -24,19 +24,20 @@ build:
 requirements:
   build:
     - cross-r-base {{ r_base }}    # [build_platform != target_platform]
-    - r-deriv                      # [build_platform != target_platform]
+    - r-boot                       # [build_platform != target_platform]
     - r-dcurver                    # [build_platform != target_platform]
-    - r-rcpparmadillo              # [build_platform != target_platform]
-    - r-vegan                      # [build_platform != target_platform]
-    - r-mgcv                       # [build_platform != target_platform]
-    - r-rcpp                       # [build_platform != target_platform]
-    - r-gridextra                  # [build_platform != target_platform]
-    - r-matrix                     # [build_platform != target_platform]
-    - r-lattice                    # [build_platform != target_platform]
+    - r-deriv                      # [build_platform != target_platform]
     - r-gparotation                # [build_platform != target_platform]
+    - r-gridextra                  # [build_platform != target_platform]
+    - r-lattice                    # [build_platform != target_platform]
+    - r-matrix                     # [build_platform != target_platform]
+    - r-mgcv                       # [build_platform != target_platform]
     - r-pbapply                    # [build_platform != target_platform]
+    - r-rcpp                       # [build_platform != target_platform]
+    - r-rcpparmadillo              # [build_platform != target_platform]
     - r-simdesign                  # [build_platform != target_platform]
     - r-splines2                   # [build_platform != target_platform]
+    - r-vegan                      # [build_platform != target_platform]
     - {{ compiler('c') }}          # [not win]
     - {{ stdlib("c") }}            # [not win]
     - {{ compiler('m2w64_c') }}    # [win]
@@ -53,34 +54,37 @@ requirements:
     - llvm-openmp                  # [osx]
   host:
     - r-base
+    - r-boot
+    - r-dcurver
     - r-deriv
     - r-gparotation
+    - r-gridextra
+    - r-lattice
     - r-matrix >=1.5_0
+    - r-mgcv
+    - r-pbapply >=1.3_0
     - r-rcpp
     - r-rcpparmadillo
     - r-simdesign
-    - r-dcurver
-    - r-gridextra
-    - r-lattice
-    - r-mgcv
     - r-splines2
-    - r-pbapply >=1.3_0
     - r-vegan
     - libblas
     - liblapack
     - llvm-openmp                  # [osx]
   run:
     - r-base
+    - r-boot
+    - r-dcurver
     - r-deriv
     - r-gparotation
-    - r-matrix >=1.5_0
-    - r-rcpp
-    - r-simdesign
-    - r-dcurver
     - r-gridextra
     - r-lattice
+    - r-matrix >=1.5_0
     - r-mgcv
     - r-pbapply >=1.3_0
+    - r-rcpp
+    - r-rcpparmadillo
+    - r-simdesign
     - r-splines2
     - r-vegan
     - llvm-openmp                  # [osx]
